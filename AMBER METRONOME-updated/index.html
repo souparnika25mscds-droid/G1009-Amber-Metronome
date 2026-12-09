@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G1009: AMBER METRONOME</title>
+  <link rel="icon" type="image/svg+xml" href="assets/metronome-emblem.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <div id="viewport-frame">
+      <canvas id="gameCanvas" width="1280" height="720" aria-label="G1009: Amber Metronome Game Canvas"></canvas>
+
+      <!-- Gameplay HUD -->
+      <header id="hud" class="hud hidden" aria-live="polite">
+        <div class="hud-group hud-left">
+          <div class="hud-badge">
+            <img src="assets/metronome-emblem.svg" alt="" class="hud-icon" />
+            <div>
+              <span class="hud-label">CHAMBER</span>
+              <span id="hud-level-name" class="hud-value">1. Amber Awakening</span>
+            </div>
+          </div>
+          <div class="hud-badge">
+            <span class="hud-label">SCORE</span>
+            <span id="hud-score" class="hud-value">0</span>
+          </div>
+          <div class="hud-badge">
+            <img src="assets/amber-crystal.svg" alt="" class="hud-icon" />
+            <div>
+              <span class="hud-label">OBJECTIVE</span>
+              <span id="hud-objective" class="hud-value">0/3 Amber • 0/2 Sync</span>
+            </div>
+          </div>
+          <div class="hud-badge">
+            <span class="hud-label">TIME</span>
+            <span id="hud-time" class="hud-value">00:00</span>
+          </div>
+          <div class="hud-badge" id="hud-lives-badge">
+            <span class="hud-label">LIVES</span>
+            <span id="hud-lives" class="hud-value">5</span>
+          </div>
+        </div>
+
+        <div class="hud-group hud-center">
+          <div class="hud-badge hud-water-badge" id="hud-water-badge">
+            <div>
+              <span class="hud-label">WATER LEVEL</span>
+              <div class="water-meter-track">
+                <div class="water-meter-fill" id="hud-water-fill"></div>
+              </div>
+            </div>
+            <span id="hud-water-text" class="hud-value">10%</span>
+          </div>
+          <div class="metronome-pill" id="hud-metronome-pill" title="Press Space to confirm rhythm, or Q/E/S or Mouse Drag to adjust weight">
+            <span class="beat-dot" id="hud-beat-dot"></span>
+            <span id="hud-sync-status" class="hud-label">TEMPO 85 BPM • CADENCE OFF</span>
+          </div>
+          <div class="hud-badge hud-resin-badge" id="hud-resin-badge">
+            <span class="hud-label">RESIN</span>
+            <span id="hud-resin-warn" class="hud-value">CLEAR</span>
+          </div>
+        </div>
+
+        <div class="hud-group hud-right">
+          <button id="btn-hud-sound" class="btn btn-icon" type="button" title="Toggle Sound (M)">🔊</button>
+          <button id="btn-hud-restart" class="btn btn-icon" type="button" title="Restart Chamber (R)">↻</button>
+          <button id="btn-hud-pause" class="btn btn-small" type="button" title="Pause (Esc / P)">Pause</button>
+        </div>
+      </header>
+
+      <!-- 1. Main Menu Screen -->
+      <section id="screen-menu" class="screen active" role="dialog" aria-labelledby="menu-title">
+        <div class="panel panel-menu">
+          <div class="emblem-wrap">
+            <img src="assets/metronome-emblem.svg" alt="Amber Metronome Emblem" class="emblem-img" />
+            <span class="code-tag">CHRONO-EXCAVATION // G1009</span>
+          </div>
+          <h1 id="menu-title" class="game-title">AMBER METRONOME</h1>
+          <p class="subtitle">
+            Descend into the fossilized resin caverns. Awaken ancient pendulums, balance clockwork counterweights, and restore the subterranean tempo.
+          </p>
+          <div class="menu-actions">
+            <button id="btn-play" class="btn btn-primary" type="button">Enter Cavern</button>
+            <button id="btn-level-select" class="btn btn-secondary" type="button">Level Select</button>
+            <button id="btn-instructions" class="btn btn-secondary" type="button">Instructions</button>
+            <button id="btn-settings" class="btn btn-secondary" type="button">Settings</button>
+            <button id="btn-menu-sound" class="btn btn-ghost" type="button">Audio: On</button>
+          </div>
+          <div class="menu-footer">
+            <span><img src="assets/fossil-insect.svg" alt="" class="inline-icon" /> 5 Handcrafted Chambers</span>
+            <span><img src="assets/amber-crystal.svg" alt="" class="inline-icon" /> Keyboard &amp; Mouse Ready</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Level Selection Screen -->
+      <section id="screen-level-select" class="screen" role="dialog" aria-labelledby="level-select-title">
+        <div class="panel panel-wide">
+          <div class="panel-header">
+            <h2 id="level-select-title">Select Cavern Chamber</h2>
+            <button id="btn-levels-back" class="btn btn-ghost" type="button">← Back</button>
+          </div>
+          <div id="level-grid" class="level-grid"></div>
+        </div>
+      </section>
+
+      <!-- 3. Instructions Screen -->
+      <section id="screen-instructions" class="screen" role="dialog" aria-labelledby="instructions-title">
+        <div class="panel panel-wide">
+          <div class="panel-header">
+            <h2 id="instructions-title">Excavator's Field Manual</h2>
+            <button id="btn-instructions-back" class="btn btn-ghost" type="button">← Back</button>
+          </div>
+          <div class="manual-grid">
+            <div class="manual-card">
+              <h3>Movement &amp; Pendulum Controls</h3>
+              <ul>
+                <li><kbd>A</kbd> / <kbd>D</kbd> or <kbd>←</kbd> / <kbd>→</kbd> — Move explorer left / right</li>
+                <li><kbd>W</kbd> or <kbd>↑</kbd> — Jump across ledges and moving platforms</li>
+                <li><kbd>Q</kbd> / <kbd>E</kbd> — Slide active pendulum weight left or right</li>
+                <li><kbd>S</kbd> or <kbd>↓</kbd> — Slide weight toward center (faster tempo)</li>
+                <li><kbd>Space</kbd> — Confirm rhythm &nbsp;|&nbsp; <strong>Mouse Drag</strong> — Drag weights directly</li>
+                <li><kbd>Tab</kbd> / <kbd>1-4</kbd> — Switch node &nbsp;|&nbsp; <kbd>P</kbd>/<kbd>Esc</kbd> Pause &nbsp;|&nbsp; <kbd>R</kbd> Restart</li>
+              </ul>
+            </div>
+            <div class="manual-card">
+              <h3>Cavern Mechanisms</h3>
+              <ul>
+                <li><strong>Two &amp; Multi-Node Metronomes:</strong> Slide weights along each pendulum arm to match the target tempo bar.</li>
+                <li><strong>Cadence Matching:</strong> Synced platforms glow gold and lock steady. Out-of-sync platforms turn unstable!</li>
+                <li><strong>Rising Water &amp; Levers:</strong> Deep caverns flood every 10s—lower control levers can become submerged.</li>
+                <li><strong>Hardening Resin Drips:</strong> Dodge falling molten amber and hardened crystal pools.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="panel-footer">
+            <button id="btn-instructions-play" class="btn btn-primary" type="button">Begin Descent</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3B. Settings Screen -->
+      <section id="screen-settings" class="screen" role="dialog" aria-labelledby="settings-title">
+        <div class="panel panel-compact">
+          <div class="panel-header">
+            <h2 id="settings-title">Cavern Settings</h2>
+            <button id="btn-settings-back" class="btn btn-ghost" type="button">← Back</button>
+          </div>
+          <div class="settings-list">
+            <div class="setting-row">
+              <span>Background Music</span>
+              <button id="btn-setting-music" class="btn btn-small btn-secondary" type="button">Music: On</button>
+            </div>
+            <div class="setting-row">
+              <span>Sound Effects</span>
+              <button id="btn-setting-sfx" class="btn btn-small btn-secondary" type="button">SFX: On</button>
+            </div>
+            <div class="setting-row">
+              <span>Rhythm Tolerance</span>
+              <button id="btn-setting-assist" class="btn btn-small btn-secondary" type="button">Standard</button>
+            </div>
+            <div class="setting-row">
+              <span>Saved Progress</span>
+              <button id="btn-setting-reset" class="btn btn-small btn-ghost" type="button">Reset Save</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Pause Screen -->
+      <section id="screen-pause" class="screen" role="dialog" aria-labelledby="pause-title">
+        <div class="panel panel-compact">
+          <h2 id="pause-title">Time Suspended</h2>
+          <p class="subtitle">The cavern pendulums hold their breath.</p>
+          <div class="menu-actions">
+            <button id="btn-resume" class="btn btn-primary" type="button">Resume</button>
+            <button id="btn-pause-restart" class="btn btn-secondary" type="button">Restart Chamber</button>
+            <button id="btn-pause-instructions" class="btn btn-secondary" type="button">Instructions</button>
+            <button id="btn-pause-levels" class="btn btn-secondary" type="button">Level Select</button>
+            <button id="btn-pause-menu" class="btn btn-ghost" type="button">Main Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Level Complete Screen -->
+      <section id="screen-level-complete" class="screen" role="dialog" aria-labelledby="complete-title">
+        <div class="panel panel-compact">
+          <img src="assets/amber-crystal.svg" alt="" class="result-icon" />
+          <h2 id="complete-title">Chamber Harmonized</h2>
+          <p id="complete-subtitle" class="subtitle">The ancient escapement locks into rhythm.</p>
+          <div class="stats-row">
+            <div class="stat-box">
+              <span class="stat-label">CHAMBER SCORE</span>
+              <span id="complete-crystals" class="stat-value">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">CLEAR TIME</span>
+              <span id="complete-time" class="stat-value">00:24</span>
+            </div>
+          </div>
+          <div class="menu-actions">
+            <button id="btn-next-level" class="btn btn-primary" type="button">Next Chamber</button>
+            <button id="btn-complete-replay" class="btn btn-secondary" type="button">Replay Chamber</button>
+            <button id="btn-complete-levels" class="btn btn-ghost" type="button">Level Select</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Game Over Screen -->
+      <section id="screen-game-over" class="screen" role="dialog" aria-labelledby="gameover-title">
+        <div class="panel panel-compact panel-danger">
+          <h2 id="gameover-title">Resonance Lost</h2>
+          <p id="gameover-reason" class="subtitle">Claimed by the subterranean depths.</p>
+          <div class="menu-actions">
+            <button id="btn-retry" class="btn btn-primary" type="button">Retry Chamber</button>
+            <button id="btn-gameover-levels" class="btn btn-secondary" type="button">Level Select</button>
+            <button id="btn-gameover-menu" class="btn btn-ghost" type="button">Main Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Final Victory Screen -->
+      <section id="screen-victory" class="screen" role="dialog" aria-labelledby="victory-title">
+        <div class="panel panel-compact panel-victory">
+          <img src="assets/metronome-emblem.svg" alt="" class="result-icon" />
+          <h2 id="victory-title">The Amber Metronome Awakens</h2>
+          <p class="subtitle">
+            Every fossilized gear turns in golden unison. The ancient subterranean clockwork beats once more!
+          </p>
+          <div class="stats-row">
+            <div class="stat-box">
+              <span class="stat-label">TOTAL AMBER</span>
+              <span id="victory-crystals" class="stat-value">15 / 15</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">TOTAL TIME</span>
+              <span id="victory-time" class="stat-value">03:12</span>
+            </div>
+          </div>
+          <div class="menu-actions">
+            <button id="btn-victory-replay" class="btn btn-primary" type="button">Play Again</button>
+            <button id="btn-victory-levels" class="btn btn-secondary" type="button">Level Select</button>
+            <button id="btn-victory-menu" class="btn btn-ghost" type="button">Main Menu</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
