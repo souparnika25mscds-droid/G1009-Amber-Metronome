@@ -25,15 +25,7 @@
 
 
 
-## Setup Instructions
 
-1. Open the GitHub repository.
-2. Download or clone the project.
-3. Open the project folder.
-4. Review the available project files.
-5. Follow the run instructions supported by the project configuration.
-
-Message: `Add setup instructions`
 
 ### **Commit 19 – Testing Guide**
 
