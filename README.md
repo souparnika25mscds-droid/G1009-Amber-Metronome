@@ -2,17 +2,6 @@
 2D HTML5 Canvas Physics Puzzle Game with Amber Metronome Mechanics
 
 
-## **Remaining commits**
-
-### **Commit 4 – Game Concept**
-
-## Game Concept
-
-Amber Metronome is a 2D physics puzzle game built around timing-based interactions.
-
-The game combines a metronome-inspired concept with a puzzle environment where players need to understand timing and movement to complete challenges.
-
-Message: `Add game concept documentation`
 
 ### **Commit 5 – Game Objectives**
 
