@@ -17,13 +17,7 @@
 
 
 
-## HTML5 Canvas
 
-HTML5 Canvas is the technology identified for the game's 2D rendering environment.
-
-It provides a drawing area for rendering graphical content in a web browser.
-
-Message: `Document HTML5 Canvas technology`
 
 ### **Commit 14 – Controls Documentation**
 
