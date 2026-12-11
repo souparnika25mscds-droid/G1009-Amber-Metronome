@@ -3,20 +3,7 @@
 
 
 
-### **Commit 5 – Game Objectives**
 
-## Game Objectives
-
-The main objective is to solve the physics-based puzzles using careful timing and strategic decisions.
-
-Players are encouraged to:
-
-- Observe the puzzle environment.
-- Understand the timing patterns.
-- Plan their movements.
-- Complete the given objectives.
-
-Message: `Add game objectives`
 
 ### **Commit 6 – Gameplay Overview**
 
