@@ -5,15 +5,7 @@
 
 
 
-### **Commit 6 – Gameplay Overview**
 
-## Gameplay Overview
-
-The gameplay focuses on solving interactive physics puzzles.
-
-Players explore the game environment, understand the available interactions, and use timing-based decisions to progress through the challenges.
-
-Message: `Add gameplay overview`
 
 ### **Commit 7 – Physics Puzzle Concept**
 
