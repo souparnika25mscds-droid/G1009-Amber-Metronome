@@ -22,18 +22,7 @@
 
 
 
-### **Commit 16 – Player Guide**
 
-## Player Guide
-
-1. Open the game.
-2. Read the displayed instructions.
-3. Observe the puzzle environment.
-4. Identify the available controls.
-5. Plan your actions carefully.
-6. Complete the puzzle objective.
-
-Message: `Add player guide`
 
 ### **Commit 17 – Project Structure**
 
