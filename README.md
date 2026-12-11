@@ -13,15 +13,6 @@
 
 
 
-## Puzzle Design
-
-The game is based on interactive puzzle challenges.
-
-Puzzle design focuses on creating situations where players need to observe, plan, and solve problems using timing and physics-based concepts.
-
-Message: `Add puzzle design documentation`
-
-### **Commit 11 – Player Interaction**
 
 ## Player Interaction
 
