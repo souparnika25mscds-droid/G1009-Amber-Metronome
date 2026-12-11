@@ -27,22 +27,6 @@
 
 
 
-### **Commit 19 – Testing Guide**
-
-## Testing Guide
-
-Testing helps verify the game experience.
-
-The following areas can be checked:
-
-- Game loading.
-- Visual rendering.
-- Player interactions.
-- Timing-based behavior.
-- Physics puzzle interactions.
-- Puzzle completion.
-
-Message: `Add testing guide`
 
 ### **Commit 20 – Final Documentation**
 
