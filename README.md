@@ -11,17 +11,7 @@
 
 
 
-### **Commit 9 – Timing Concept**
 
-## Timing Concept
-
-Timing is an important concept in a metronome-inspired puzzle game.
-
-Players need to observe the timing of interactions and make decisions carefully while solving the challenges.
-
-Message: `Add timing concept documentation`
-
-### **Commit 10 – Puzzle Design**
 
 ## Puzzle Design
 
