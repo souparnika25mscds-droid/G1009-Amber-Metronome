@@ -9,15 +9,7 @@
 
 
 
-### **Commit 8 – Amber Metronome Theme**
 
-## Amber Metronome Theme
-
-The game uses an amber-inspired visual concept combined with a metronome theme.
-
-This concept provides the identity and atmosphere of the puzzle experience.
-
-Message: `Document amber metronome theme`
 
 ### **Commit 9 – Timing Concept**
 
