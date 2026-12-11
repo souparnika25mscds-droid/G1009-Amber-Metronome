@@ -24,17 +24,6 @@
 
 
 
-### **Commit 17 – Project Structure**
-
-## Project Structure
-
-The repository contains the files required for the Amber Metronome project.
-
-The project structure can be explored through the repository file list. Source files, assets, and supporting resources should be identified from their actual locations.
-
-Message: `Document project structure`
-
-### **Commit 18 – Setup Instructions**
 
 ## Setup Instructions
 
