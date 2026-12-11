@@ -1,10 +1,6 @@
 # G1009-Amber-Metronome
 2D HTML5 Canvas Physics Puzzle Game with Amber Metronome Mechanics
-Sure dei! ❤️ G1009 Amber Metronome-ku remaining commits full content + commit messages kudukuren.
 
-Assuming Commit 3 already completed, below are Commit 4–20.
-
-**Important:** Existing game code, design, sound, timing, mechanics edhuvum change panna vendam. README documentation mattum update pannuvom. Each commit must contain a real, useful change. Don't add unverified features as facts.
 
 ## **Remaining commits**
 
