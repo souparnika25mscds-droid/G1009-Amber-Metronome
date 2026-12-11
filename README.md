@@ -21,15 +21,6 @@
 
 
 
-### **Commit 15 – Level Information**
-
-## Level Information
-
-The game is organized around puzzle challenges.
-
-Each level should be approached by understanding its objectives, observing the environment, and planning suitable interactions.
-
-Message: `Add level information`
 
 ### **Commit 16 – Player Guide**
 
